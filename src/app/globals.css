@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sagar-yellow: #F4C318;
+  --color-sagar-blue: #343D97;
+  --color-sagar-white: #FFFFFF;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --radius-custom: 16px;
+}
+
+:root {
+  scroll-behavior: smooth;
+  --background: #FFFFFF;
+  --foreground: #343D97;
+}
+
+body {
+  background-color: var(--color-sagar-white);
+  color: var(--color-sagar-blue);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbar matching branding */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sagar-white);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sagar-blue);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sagar-yellow);
+}
+
+/* Custom styles for animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px -5px rgba(52, 61, 151, 0.15);
+}
+
+.button-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Base style resets if any */
+input, textarea, select {
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--color-sagar-yellow) !important;
+}
+
+/* Utility to hide scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
